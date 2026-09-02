@@ -35,6 +35,12 @@ interface RepoStats {
 
 const SUFFIX_RE = /^t_(.+)_r_(.+?)_(paths|blobs)$/;
 
+/**
+ * Adds `datastore_stats` to the `@keeb/mongodb` model type: one server-side
+ * aggregate per namespace producing active/deleted file counts, logical bytes
+ * by datastore subdir, blob store size + count, and lock totals. Writes the
+ * summary to the instance's `queryResults` resource under key `queryResults`.
+ */
 export const extension = {
   type: "@keeb/mongodb",
   methods: [{

@@ -126,7 +126,9 @@ async function pathCounts(
         $group: {
           _id: { $eq: ["$deletedAt", null] },
           count: { $sum: 1 },
-          bytes: { $sum: { $cond: [{ $eq: ["$deletedAt", null] }, "$size", 0] } },
+          bytes: {
+            $sum: { $cond: [{ $eq: ["$deletedAt", null] }, "$size", 0] },
+          },
         },
       },
     ])
@@ -141,6 +143,13 @@ async function pathCounts(
   return out;
 }
 
+/**
+ * Adds `datastore_gc` to the `@keeb/mongodb` model type: reconstitutes a
+ * janitor mirror per namespace, runs `swamp data gc`, then sweep-pushes so the
+ * collected paths are tombstoned remotely. Writes the per-namespace before /
+ * after counts to the instance's `queryResults` resource under key `gcResults`.
+ * Pass `dryRun` to pull and report without deleting or pushing.
+ */
 export const extension = {
   type: "@keeb/mongodb",
   methods: [{
@@ -178,7 +187,10 @@ export const extension = {
         const uri = context.globalArgs.mongodbUri;
         const dbName = context.globalArgs.database;
         const { host, username, password } = parseUri(uri);
-        const home = Deno.env.get("HOME") ?? "/home/keeb";
+        const home = Deno.env.get("HOME");
+        if (!home) {
+          throw new Error("HOME is not set; cannot locate janitor root");
+        }
         const janitorRoot = `${home}/.swamp/gc-janitor`;
         const childEnv = {
           ...Deno.env.toObject(),

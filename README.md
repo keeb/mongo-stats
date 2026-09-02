@@ -1,7 +1,9 @@
 # mongo-stats
 
 A [swamp](https://github.com/swamp-club/swamp) repo that measures and
-garbage-collects the shared `@keeb/mongodb-datastore` on `10.0.0.12`.
+garbage-collects a shared `@keeb/mongodb-datastore`. It is also published as the
+`@keeb/mongodb-stats` extension — `swamp extension pull @keeb/mongodb-stats`
+adds both methods to any `@keeb/mongodb` model.
 
 It stores nothing of its own. It exists to report on the *other* repos that
 share that datastore — every swamp repo whose data lives in the `swamp`
@@ -87,6 +89,14 @@ absent from the local mirror, so a partial or lazily-hydrated cache would
 tombstone everything unhydrated. That is why `datastore_gc` keeps its own cold
 pull under `~/.swamp/gc-janitor/<tenant>__<ns>/` (deterministic repoId, so the
 mirror survives between runs) instead of borrowing a writer repo's cache.
+
+**The janitor repo's connection settings are assumed, not derived.**
+`datastore_gc` reuses only the host and credentials from `mongodbUri`; the
+janitor `.swamp.yaml` it writes hardcodes `replicaSet=rs0`,
+`authSource=admin`, `directConnection=true`, and `passwordEnv:
+MONGO_PASSWORD`. A cluster that differs on any of those needs the janitor
+config in `mongodb_datastore_gc.ts` adjusted. `datastore_stats` has no such
+assumption — it connects with the URI as given.
 
 ## Benchmarks
 
