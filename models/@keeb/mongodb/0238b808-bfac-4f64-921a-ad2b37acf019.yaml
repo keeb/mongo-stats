@@ -1,0 +1,10 @@
+type: '@keeb/mongodb'
+typeVersion: 2026.04.07.1
+id: 0238b808-bfac-4f64-921a-ad2b37acf019
+name: treehouse
+version: 1
+tags: {}
+globalArguments:
+  mongodbUri: '${{ vault.get("mongo", "uri") }}'
+  database: swamp
+methods: {}

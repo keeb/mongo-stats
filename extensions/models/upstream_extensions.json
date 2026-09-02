@@ -1,0 +1,71 @@
+{
+  "@keeb/mongodb": {
+    "version": "2026.04.22.3",
+    "pulledAt": "2026-05-01T21:54:45.826Z",
+    "files": [
+      ".swamp/pulled-extensions/@keeb/mongodb/models/mongodb_query.ts",
+      ".swamp/bundles/59d6e5cd/mongodb_query.js",
+      ".swamp/pulled-extensions/@keeb/mongodb/files/README.md",
+      ".swamp/pulled-extensions/@keeb/mongodb/files/LICENSE.txt",
+      ".claude/skills/mongodb",
+      ".swamp/pulled-extensions/@keeb/mongodb/manifest.yaml"
+    ],
+    "checksum": "7eebab6d1c876a92339afcabeaee215c4bfae08919a24c2c5bd3d91cae1e0bc4",
+    "filesChecksum": "8073d373bdcc8e7fcc277f8828495da02d47c3b57ff956c524184122d7a5c549",
+    "serverUrl": "https://swamp.club"
+  },
+  "@keeb/mongodb-datastore": {
+    "version": "2026.04.24.2",
+    "pulledAt": "2026-05-01T21:56:40.715Z",
+    "files": [
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/datastores/mongodb/client.ts",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/datastores/mongodb/config.ts",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/datastores/mongodb/lock.ts",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/datastores/mongodb/mod.ts",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/datastores/mongodb/sync.ts",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/datastores/mongodb/verifier.ts",
+      ".swamp/datastore-bundles/7d78c4b5/mongodb/mod.js",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/files/README.md",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/files/LICENSE.txt",
+      ".swamp/pulled-extensions/@keeb/mongodb-datastore/manifest.yaml"
+    ],
+    "checksum": "a490d1fc519b18c76e7a7b8baeee1fdb996312c7c52a8600a93b51b3a80caead",
+    "filesChecksum": "9c4ec6c325dcf402e24133903bcb58c51eea16090fb4f6b13996ec98ddbb9b7f",
+    "serverUrl": "https://swamp.club"
+  },
+  "@keeb/tailscale": {
+    "version": "2026.04.22.3",
+    "pulledAt": "2026-05-24T03:34:23.418Z",
+    "files": [
+      ".swamp/pulled-extensions/@keeb/tailscale/models/lib/ssh.ts",
+      ".swamp/pulled-extensions/@keeb/tailscale/models/tailscale_net.ts",
+      ".swamp/pulled-extensions/@keeb/tailscale/models/tailscale_node.ts",
+      ".swamp/pulled-extensions/@keeb/tailscale/workflows/setup-tailscale.yaml",
+      ".swamp/bundles/283e741b/tailscale_node.js",
+      ".swamp/bundles/283e741b/tailscale_net.js",
+      ".swamp/pulled-extensions/@keeb/tailscale/files/README.md",
+      ".swamp/pulled-extensions/@keeb/tailscale/files/LICENSE.txt",
+      ".swamp/pulled-extensions/skills/tailscale",
+      ".swamp/pulled-extensions/@keeb/tailscale/manifest.yaml"
+    ],
+    "checksum": "ca26f2ac71be8b0710e7de038effc22dafb89f9d3982b4c73b63b68caa1764bd",
+    "filesChecksum": "8718a11e185b00d01a9c48d3c82c62a2d228613dd8faf66fb5024b99c8f5960f",
+    "serverUrl": "https://swamp-club.com"
+  },
+  "@keeb/ssh": {
+    "version": "2026.05.14.1",
+    "pulledAt": "2026-05-24T03:34:25.161Z",
+    "files": [
+      ".swamp/pulled-extensions/@keeb/ssh/models/ssh_host.ts",
+      ".swamp/pulled-extensions/@keeb/ssh/models/lib/ssh.ts",
+      ".swamp/bundles/5dc85285/ssh_host.js",
+      ".swamp/pulled-extensions/@keeb/ssh/files/README.md",
+      ".swamp/pulled-extensions/@keeb/ssh/files/LICENSE.txt",
+      ".swamp/pulled-extensions/skills/ssh",
+      ".swamp/pulled-extensions/@keeb/ssh/manifest.yaml"
+    ],
+    "checksum": "a02f39e3ca7e46bacc02b0d61b24e54721649c180ce0919057b695b8753c0bcc",
+    "filesChecksum": "1990c34ea1fc0db3601b7c2c3dae5db89e4e3c50d769756d2e9e4bdf740ec1f2",
+    "serverUrl": "https://swamp-club.com"
+  }
+}

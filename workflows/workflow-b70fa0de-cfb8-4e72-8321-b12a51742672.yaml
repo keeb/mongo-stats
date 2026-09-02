@@ -1,0 +1,58 @@
+id: b70fa0de-cfb8-4e72-8321-b12a51742672
+name: datastore-gc
+description: >-
+  GC every @keeb/mongodb-datastore namespace from janitor mirrors, with
+  before/after datastore_stats snapshots for verification. Blob bytes never
+  shrink (the datastore has no blob GC) — this reaps expired path versions
+  only. Pass dryRun=true to preview without mutating.
+tags:
+  purpose: maintenance
+inputs:
+  dryRun:
+    type: boolean
+    default: false
+    description: Preview gc without deleting or pushing tombstones
+jobs:
+  - name: main
+    description: Baseline stats, gc all namespaces, verify stats
+    steps:
+      - name: baseline-stats
+        description: Snapshot per-namespace active/deleted counts before GC
+        task:
+          type: model_method
+          modelIdOrName: treehouse
+          methodName: datastore_stats
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+      - name: gc-namespaces
+        description: >-
+          Pull janitor mirrors, run swamp data gc per namespace, sweep-push
+          tombstones, and record per-namespace before/after path counts
+        task:
+          type: model_method
+          modelIdOrName: treehouse
+          methodName: datastore_gc
+          inputs:
+            dryRun: '${{ inputs.dryRun }}'
+        dependsOn:
+          - step: baseline-stats
+            condition:
+              type: succeeded
+        weight: 0
+        allowFailure: false
+      - name: verify-stats
+        description: Re-snapshot stats after GC so the delta is durable data
+        task:
+          type: model_method
+          modelIdOrName: treehouse
+          methodName: datastore_stats
+        dependsOn:
+          - step: gc-namespaces
+            condition:
+              type: succeeded
+        weight: 0
+        allowFailure: false
+    dependsOn: []
+    weight: 0
+version: 1

@@ -1,0 +1,7 @@
+id: 6181ea02-b083-45bd-b0a4-1f9e51ccef6a
+name: mongo
+type: local_encryption
+config:
+  auto_generate: true
+  base_dir: /home/keeb/git/mongo-stats
+createdAt: '2026-05-01T21:55:40.871Z'
