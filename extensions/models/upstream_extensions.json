@@ -37,16 +37,16 @@
     "version": "2026.04.22.3",
     "pulledAt": "2026-05-24T03:34:23.418Z",
     "files": [
+      ".claude/skills/tailscale",
+      ".swamp/bundles/283e741b/tailscale_net.js",
+      ".swamp/bundles/283e741b/tailscale_node.js",
+      ".swamp/pulled-extensions/@keeb/tailscale/files/LICENSE.txt",
+      ".swamp/pulled-extensions/@keeb/tailscale/files/README.md",
+      ".swamp/pulled-extensions/@keeb/tailscale/manifest.yaml",
       ".swamp/pulled-extensions/@keeb/tailscale/models/lib/ssh.ts",
       ".swamp/pulled-extensions/@keeb/tailscale/models/tailscale_net.ts",
       ".swamp/pulled-extensions/@keeb/tailscale/models/tailscale_node.ts",
-      ".swamp/pulled-extensions/@keeb/tailscale/workflows/setup-tailscale.yaml",
-      ".swamp/bundles/283e741b/tailscale_node.js",
-      ".swamp/bundles/283e741b/tailscale_net.js",
-      ".swamp/pulled-extensions/@keeb/tailscale/files/README.md",
-      ".swamp/pulled-extensions/@keeb/tailscale/files/LICENSE.txt",
-      ".swamp/pulled-extensions/skills/tailscale",
-      ".swamp/pulled-extensions/@keeb/tailscale/manifest.yaml"
+      ".swamp/pulled-extensions/@keeb/tailscale/workflows/setup-tailscale.yaml"
     ],
     "checksum": "ca26f2ac71be8b0710e7de038effc22dafb89f9d3982b4c73b63b68caa1764bd",
     "filesChecksum": "8718a11e185b00d01a9c48d3c82c62a2d228613dd8faf66fb5024b99c8f5960f",
@@ -56,13 +56,13 @@
     "version": "2026.05.14.1",
     "pulledAt": "2026-05-24T03:34:25.161Z",
     "files": [
-      ".swamp/pulled-extensions/@keeb/ssh/models/ssh_host.ts",
-      ".swamp/pulled-extensions/@keeb/ssh/models/lib/ssh.ts",
+      ".claude/skills/ssh",
       ".swamp/bundles/5dc85285/ssh_host.js",
-      ".swamp/pulled-extensions/@keeb/ssh/files/README.md",
       ".swamp/pulled-extensions/@keeb/ssh/files/LICENSE.txt",
-      ".swamp/pulled-extensions/skills/ssh",
-      ".swamp/pulled-extensions/@keeb/ssh/manifest.yaml"
+      ".swamp/pulled-extensions/@keeb/ssh/files/README.md",
+      ".swamp/pulled-extensions/@keeb/ssh/manifest.yaml",
+      ".swamp/pulled-extensions/@keeb/ssh/models/lib/ssh.ts",
+      ".swamp/pulled-extensions/@keeb/ssh/models/ssh_host.ts"
     ],
     "checksum": "a02f39e3ca7e46bacc02b0d61b24e54721649c180ce0919057b695b8753c0bcc",
     "filesChecksum": "1990c34ea1fc0db3601b7c2c3dae5db89e4e3c50d769756d2e9e4bdf740ec1f2",

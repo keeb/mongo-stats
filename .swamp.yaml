@@ -1,7 +1,7 @@
 swampVersion: 20260206.200442.0
-initializedAt: '2026-05-01T21:53:45.918Z'
+initializedAt: "2026-05-01T21:53:45.918Z"
 repoId: 36b31e37-0bde-4606-810f-98aba9101977
 gitignoreManaged: true
 tools:
   - claude
-lastSkillMigrationWarning: '2026-06-26T04:24:24.750Z'
+upgradedAt: "2026-09-02T16:18:42.363Z"
