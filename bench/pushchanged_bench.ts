@@ -31,13 +31,18 @@ import type { MongoDatastoreConfig } from "file:///home/keeb/git/mongodb-swamp-d
 import { MongoClient } from "npm:mongodb@6.12.0";
 
 const DATASTORE_REPO = "/home/keeb/git/mongodb-swamp-datastore";
-const URI = "mongodb://hancock:27017/?replicaSet=rs0&authSource=admin";
-const USERNAME = "treehouse";
-const DATABASE = "swamp";
-const TENANT = "keeb";
+// BENCH_MONGO_* point the bench at another cluster (e.g. a throwaway local
+// replica set); the defaults are the live hancock cluster.
+const URI = Deno.env.get("BENCH_MONGO_URI") ??
+  "mongodb://hancock:27017/?replicaSet=rs0&authSource=admin";
+const USERNAME = Deno.env.get("BENCH_MONGO_USERNAME") ?? "treehouse";
+const DATABASE = Deno.env.get("BENCH_MONGO_DATABASE") ?? "swamp";
+const TENANT = Deno.env.get("BENCH_MONGO_TENANT") ?? "keeb";
 const REPEAT = parseInt(Deno.env.get("PC_REPEAT") ?? "7", 10);
 
 function password(): string {
+  const fromEnv = Deno.env.get("MONGO_PASSWORD");
+  if (fromEnv) return fromEnv;
   const env = Deno.readTextFileSync(`${DATASTORE_REPO}/.env`);
   for (const line of env.split("\n")) {
     if (line.startsWith("MONGO_PASSWORD=")) return line.slice("MONGO_PASSWORD=".length).trim();
@@ -167,5 +172,8 @@ try {
   console.log("the datastore-unit number comparable to the posted before/after table.");
 } finally {
   await client.close();
+  // The datastore caches one MongoClient per process (client.ts) and has no
+  // close hook, so its pool would keep the process alive forever.
+  Deno.exit(0);
 }
 void main;
