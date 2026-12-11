@@ -38,10 +38,10 @@ Every scenario also records the CLI's wall time, the one metric v2 and v3
 share: v3 has no push phase to bracket (each command commits as it goes and
 confirms replication at teardown), so the log-bracket column is v2-only.
 
-WB_FORMAT=3 runs the same scenarios against a v3 datastore (`--format 3`,
-chunks + control plane in Mongo, commit log replicated to S3 via
-BENCH_S3_ENDPOINT / BENCH_S3_BUCKET). v3 setup refuses a repo that already
-holds records, so the v3 cold scenario is the join, not a setup migration.
+WB_FORMAT=3 runs the same scenarios against a v3 datastore (`--format 3`):
+chunks, control plane and the commit-log replica all in Mongo (core's replica
+bridge; no bucket). v3 setup refuses a repo that already holds records, so
+the v3 cold scenario is the join, not a setup migration.
 
 BENCH_MONGO_URI / _USERNAME / _DATABASE / _TENANT retarget the bench (e.g. at
 a throwaway local replica set); MONGO_PASSWORD in the environment wins over
@@ -69,8 +69,6 @@ DATABASE = os.environ.get("BENCH_MONGO_DATABASE", "swamp")
 TENANT = os.environ.get("BENCH_MONGO_TENANT", "keeb")
 
 FORMAT = int(os.environ.get("WB_FORMAT", "2"))
-S3_ENDPOINT = os.environ.get("BENCH_S3_ENDPOINT")
-S3_BUCKET = os.environ.get("BENCH_S3_BUCKET")
 
 MODELS = int(os.environ.get("WB_MODELS", "43"))          # ~23 files/run -> ~1000
 REPEAT = int(os.environ.get("WB_REPEAT", "5"))           # incremental samples
@@ -79,9 +77,6 @@ RUN_ID = os.environ.get("WB_NAMESPACE", f"wb{FORMAT}-{int(time.time())}")
 
 if FORMAT not in (2, 3):
     sys.exit("WB_FORMAT must be 2 or 3")
-if FORMAT == 3 and not S3_BUCKET:
-    sys.exit("WB_FORMAT=3 needs BENCH_S3_BUCKET (and BENCH_S3_ENDPOINT for an "
-             "S3-compatible server) plus AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY")
 
 
 def load_password():
@@ -160,9 +155,7 @@ def mongo_eval(snippet):
 
 
 def drop_namespace(ns):
-    """Drop every collection under the namespace prefix (v2 and v3 alike).
-    The v3 replica's objects under bench/<ns>/ in the S3 bucket are left: the
-    bench targets a throwaway bucket."""
+    """Drop every collection under the namespace prefix (v2 and v3 alike)."""
     prefix = f"t_{TENANT}_r_{ns}"
     mongo_eval(
         f"for(const s of ['_paths','_blobs','_locks','_control','_v3chunks'])"
@@ -189,7 +182,8 @@ def init_repo(prefix):
     than whatever is published. BENCH_DATASTORE_SRC overrides the source path
     (e.g. a worktree of another branch, for A/B runs)."""
     repo = tempfile.mkdtemp(prefix=prefix)
-    swamp(["repo", "init", repo, "--tool", "none"])
+    # New repos default to v3 since swamp-club#5652; say which one we want.
+    swamp(["repo", "init", repo, "--tool", "none", "--format", str(FORMAT)])
     src = os.environ.get("BENCH_DATASTORE_SRC", DATASTORE_REPO)
     with open(f"{repo}/.swamp-sources.yaml", "w") as fh:
         fh.write(f"sources:\n  - path: {src}\n    only:\n      - datastores\n")
@@ -210,19 +204,13 @@ def mongo_config(ns):
         "uri": URI, "username": USERNAME, "passwordEnv": "MONGO_PASSWORD",
         "database": DATABASE, "tenantId": TENANT, "namespace": ns,
     }
-    if FORMAT == 3:
-        replica = {"bucket": S3_BUCKET, "prefix": f"bench/{ns}"}
-        if S3_ENDPOINT:
-            replica["endpoint"] = S3_ENDPOINT
-        cfg["replica"] = replica
     return cfg
 
 
 def setup_mongo(repo, ns, debug=False):
     args = ["datastore", "setup", "extension", "@keeb/mongodb-datastore",
             "--repo-dir", repo, "--config", json.dumps(mongo_config(ns))]
-    if FORMAT == 3:
-        args += ["--format", "3"]
+    args += ["--format", str(FORMAT)]
     out, _wall, code = swamp_timed(args, debug=debug)
     if code != 0:
         sys.exit(f"datastore setup failed (exit {code}):\n{out.strip()[-1500:]}")
@@ -424,7 +412,7 @@ def main():
           f"cold reps={COLD_REPEAT}")
     print("push med = v2 push phase from swamp's own logs (v2 only).")
     print("wall med = whole CLI command, incl. core locks, model execution and,")
-    print("on v3, the commit + Litestream replication confirm at teardown.")
+    print("on v3, the commit + replica ship to Mongo at teardown.")
     if os.environ.get("BENCH_JSON"):
         with open(os.environ["BENCH_JSON"], "w") as fh:
             json.dump({"run_id": RUN_ID, "format": FORMAT, "models": MODELS,
