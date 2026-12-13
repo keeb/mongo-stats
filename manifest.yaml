@@ -1,6 +1,6 @@
 manifestVersion: 1
 name: "@keeb/mongodb-stats"
-version: "2026.12.13.1"
+version: "2026.12.13.2"
 description: "Measure and garbage-collect @keeb/mongodb-datastore namespaces: per-namespace file/blob/lock stats and a janitor-mirror GC that tombstones expired paths, and a guarded drop of retired namespaces."
 repository: https://github.com/keeb/mongo-stats
 labels:

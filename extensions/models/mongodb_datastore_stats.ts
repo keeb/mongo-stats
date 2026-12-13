@@ -15,7 +15,7 @@
  * workflows-evaluated.
  */
 import { z } from "npm:zod@4";
-import { MongoClient } from "npm:mongodb@6.12.0";
+import { MongoClient } from "npm:mongodb@7.10.0";
 
 interface RepoStats {
   tenantId: string;

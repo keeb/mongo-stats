@@ -9,7 +9,7 @@
  * `minIdleDays`, so a live repo can't be dropped by a typo.
  */
 import { z } from "npm:zod@4";
-import { MongoClient } from "npm:mongodb@6.12.0";
+import { MongoClient } from "npm:mongodb@7.10.0";
 
 interface DropResult {
   tenantId: string;

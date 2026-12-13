@@ -25,7 +25,7 @@
  * instead of borrowing a writer repo's possibly-lazy cache.
  */
 import { z } from "npm:zod@4";
-import { MongoClient } from "npm:mongodb@6.12.0";
+import { MongoClient } from "npm:mongodb@7.10.0";
 
 const SUFFIX_RE = /^t_(.+)_r_(.+?)_paths$/;
 
